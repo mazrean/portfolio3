@@ -1,3 +1,21 @@
+- id: https://qiita.com/mazrean/items/70b6197de332991eac98
+  title: 「運用・開発全てを任せる」AI 時代の競馬 AI
+  tags:
+    - AI
+    - GCP
+    - ClaudeCode
+  ref: https://qiita.com/mazrean/items/70b6197de332991eac98
+  date: 2026/12/15
+  image: 5d72e5dc-10df-4f3a-9b93-f5e62618a221
+  ignore: false
+- id: https://zenn.dev/mazrean/articles/5c968503fd69a3
+  title: ISUCON2026 にツールを捨てて勝ちたかった
+  tags:
+  　- ISUCON
+  ref: https://zenn.dev/mazrean/articles/5c968503fd69a3
+  date: 2026/11/01
+  image: f633ae10-7869-448b-b1f1-41a3073ad00c
+  ignore: false
 - id: https://engineering.dena.com/blog/2026/10/gce-e2-memory-rightsizing/
   title: 原因不明のメモリ高騰を追う！GCEの「見掛け上のメモリ増加」解明による50%コスト削減 [DeNA インフラ SRE]
   tags:
