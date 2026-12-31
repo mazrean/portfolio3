@@ -5,7 +5,9 @@ import { parse, stringify } from 'yaml'
 import path from 'path'
 import https from 'https'
 
-type Article = CollectionEntry<'article'>['data'] & { id: string }
+type Article = Omit<CollectionEntry<'article'>['data'], 'order'> & {
+  id: string
+}
 
 const articleYamlPath = './src/yaml/article.yaml'
 const imageDirPath = './original/article'
