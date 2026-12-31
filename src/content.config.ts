@@ -1,12 +1,23 @@
 import { defineCollection } from 'astro:content'
 import { file, glob } from 'astro/loaders'
 import { z } from 'astro/zod'
+import { parse } from 'yaml'
+
+// Astro 7 does not guarantee getCollection() order, so keep the YAML order.
+const orderedFile = (fileName: string) =>
+  file(fileName, {
+    parser: text =>
+      (parse(text) as Array<Record<string, unknown>>).map((entry, order) => ({
+        ...entry,
+        order
+      }))
+  })
 
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
-    isTest: z.union([z.boolean(), z.undefined()]),
+    isTest: z.boolean().optional(),
     isPublish: z.boolean(),
     publishDate: z.date(),
     tags: z.array(z.string())
@@ -50,8 +61,9 @@ const skill = defineCollection({
 })
 
 const career = defineCollection({
-  loader: file('src/yaml/career.yaml'),
+  loader: orderedFile('src/yaml/career.yaml'),
   schema: z.object({
+    order: z.number(),
     org: z.string(),
     type: z.string().optional(),
     period: z.object({
@@ -64,8 +76,9 @@ const career = defineCollection({
 })
 
 const works = defineCollection({
-  loader: file('src/yaml/works.yaml'),
+  loader: orderedFile('src/yaml/works.yaml'),
   schema: z.object({
+    order: z.number(),
     name: z.string(),
     ref: z.string().optional(),
     description: z.string(),
@@ -75,8 +88,9 @@ const works = defineCollection({
 })
 
 const article = defineCollection({
-  loader: file('src/yaml/article.yaml'),
+  loader: orderedFile('src/yaml/article.yaml'),
   schema: z.object({
+    order: z.number(),
     title: z.string(),
     tags: z.array(z.string()),
     ref: z.string(),
@@ -87,8 +101,9 @@ const article = defineCollection({
 })
 
 const presentation = defineCollection({
-  loader: file('src/yaml/presentation.yaml'),
+  loader: orderedFile('src/yaml/presentation.yaml'),
   schema: z.object({
+    order: z.number(),
     title: z.string(),
     tags: z.array(z.string()),
     ref: z.string(),

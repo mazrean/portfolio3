@@ -2,7 +2,9 @@
 import Subtitle from '@components/organism/Subtitle.astro'
 import { getCollection } from 'astro:content'
 
-const career = (await getCollection('career')).map(({ data }) => data)
+const career = (await getCollection('career'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map(({ data }) => data)
 ---
 
 <div class="container">

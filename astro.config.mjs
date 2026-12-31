@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config'
 import alpinejs from '@astrojs/alpinejs'
+import { unified } from '@astrojs/markdown-remark'
 import remarkMath from 'remark-math'
 import rehypeKatex from 'rehype-katex'
 
@@ -8,7 +9,9 @@ export default defineConfig({
   prefetch: true,
   integrations: [alpinejs()],
   markdown: {
-    remarkPlugins: [remarkMath],
-    rehypePlugins: [rehypeKatex]
+    processor: unified({
+      remarkPlugins: [remarkMath],
+      rehypePlugins: [rehypeKatex]
+    })
   }
 })

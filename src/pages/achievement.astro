@@ -5,11 +5,15 @@ import Article from '@components/ecosystem/Article.astro'
 import Layout from '@/layouts/Layout.astro'
 import { getCollection } from 'astro:content'
 
-const works = (await getCollection('works')).map(({ data }) => data)
-const presentation = (await getCollection('presentation')).map(
-  ({ data }) => data
-)
-const article = (await getCollection('article')).map(({ data }) => data)
+const works = (await getCollection('works'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map(({ data }) => data)
+const presentation = (await getCollection('presentation'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map(({ data }) => data)
+const article = (await getCollection('article'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map(({ data }) => data)
 ---
 
 <Layout title="Achievements" location="/achievement">

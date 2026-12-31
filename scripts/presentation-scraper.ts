@@ -5,7 +5,9 @@ import type { CollectionEntry } from 'astro:content'
 import path from 'path'
 import https from 'https'
 
-type Presentation = CollectionEntry<'presentation'>['data'] & { id: string }
+type Presentation = Omit<CollectionEntry<'presentation'>['data'], 'order'> & {
+  id: string
+}
 
 const user = 'mazrean'
 const presentationYamlPath = './src/yaml/presentation.yaml'
