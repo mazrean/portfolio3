@@ -2,10 +2,11 @@
 import Badge from '@components/molecule/Badge.astro'
 import { getBlogBySlug, blogList } from '@lib/contents'
 import Layout from '@/layouts/Layout.astro'
+import { render } from 'astro:content'
 
 export function getStaticPaths() {
   return blogList.map(blog => ({
-    params: { slug: blog.slug }
+    params: { slug: blog.id }
   }))
 }
 
@@ -21,7 +22,7 @@ const day = dateTime.getDate().toString().padStart(2, '0')
 
 const date = `${year}/${month}/${day}`
 
-const { Content } = await blog.render()
+const { Content } = await render(blog)
 ---
 
 <Layout title={blog.data.title} location="/blog">

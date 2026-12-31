@@ -11,7 +11,7 @@ const blogDatas = await Promise.all(
     .map(async blog => {
       return {
         title: blog.data.title,
-        ref: `/blog/${blog.slug}`,
+        ref: `/blog/${blog.id}`,
         tags: blog.data.tags,
         date: blog.data.publishDate
       }

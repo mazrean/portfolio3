@@ -1,11 +1,11 @@
 ---
-import { getEntry } from 'astro:content'
+import { getEntry, render } from 'astro:content'
 import Subtitle from '@components/organism/Subtitle.astro'
 
 const interest = await getEntry('portfolio', 'interest')
 if (!interest) throw new Error('Interest not found')
 
-const { Content } = await interest.render()
+const { Content } = await render(interest)
 ---
 
 <div class="container">
