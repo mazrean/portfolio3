@@ -42,7 +42,7 @@
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-prettier": "^5.5.7",
-    "globals": "^17.6.0",
+    "globals": "^17.15.1",
     "prettier": "^3.8.4",
     "prettier-plugin-astro": "^0.14.1",
     "tsx": "^4.23.16",
