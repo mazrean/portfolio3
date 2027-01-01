@@ -1,0 +1,28 @@
+# ここに当たるファイルを変える PR は、千雪からは取り込めず、人が GitHub で取り込む。
+# 千雪は、取り込む時に既定の枝のこのファイルを読む（mazrean/my-agents の src/my_agents/github.py）。
+# ワイルドカードや否定の型は読めないので、書くと取り込みが全部止まる。
+/.github/ @mazrean
+
+# 検査の命令と、依存の入れ方
+/package.json @mazrean
+/pnpm-workspace.yaml @mazrean
+.npmrc @mazrean
+.pnpmfile.cjs @mazrean
+.pnpmfile.mjs @mazrean
+
+# lint（下の階層の設定も効くので、どの深さでも）
+eslint.config.js @mazrean
+eslint.config.mjs @mazrean
+eslint.config.cjs @mazrean
+eslint.config.ts @mazrean
+eslint.config.mts @mazrean
+eslint.config.cts @mazrean
+.eslintcache @mazrean
+/.prettierrc @mazrean
+/.prettierrc.mjs @mazrean
+
+# 型検査と build
+/tsconfig.json @mazrean
+/astro.config.js @mazrean
+/astro.config.mjs @mazrean
+/astro.config.ts @mazrean
