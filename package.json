@@ -38,15 +38,15 @@
   "devDependencies": {
     "@iconify-json/devicon": "^1.2.95",
     "@types/node": "^26.6.12",
-    "eslint": "^10.12.0",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-prettier": "^5.5.7",
     "globals": "^17.6.0",
-    "prettier": "^3.8.4",
-    "prettier-plugin-astro": "^0.14.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
     "tsx": "^4.23.16",
-    "typescript-eslint": "^8.71.0"
+    "typescript-eslint": "^8.79.0"
   },
   "packageManager": "pnpm@10.28.0",
   "pnpm": {
