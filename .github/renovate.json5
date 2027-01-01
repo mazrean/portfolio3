@@ -1,0 +1,41 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+
+  // Renovate は .github/workflows/renovate.yml からセルフホストで動かす。
+  extends: ["config:recommended"],
+  timezone: "Asia/Tokyo",
+  labels: ["dependencies"],
+
+  enabledManagers: ["npm"],
+  rangeStrategy: "bump",
+
+  // 公開直後に取り下げ・乗っ取りされたリリースを掴まないよう、公開から 3 日寝かせる。
+  minimumReleaseAge: "3 days",
+  internalChecksFilter: "strict",
+
+  // 週に 1 回しか走らないので、1 時間あたりの上限は外し、同時に開く数だけを絞る。
+  prHourlyLimit: 0,
+  prConcurrentLimit: 5,
+
+  // 後の rule が勝つ。types と formatter は patch でもそれぞれのグループに入れる。
+  packageRules: [
+    {
+      matchUpdateTypes: ["patch"],
+      groupName: "patches",
+    },
+    {
+      matchPackageNames: ["/eslint/", "/prettier/"],
+      groupName: "formatter",
+      separateMajorMinor: false,
+    },
+    {
+      matchPackageNames: ["@types/**"],
+      groupName: "types",
+      separateMajorMinor: false,
+    },
+    {
+      matchDepTypes: ["packageManager"],
+      enabled: false,
+    },
+  ],
+}
