@@ -24,7 +24,7 @@
     "@iconify/iconify": "^3.1.1",
     "@iconify/tools": "^5.0.14",
     "@iconify/utils": "^3.1.8",
-    "@types/alpinejs": "^3.13.11",
+    "@types/alpinejs": "^3.17.0",
     "alpinejs": "^3.17.6",
     "astro": "^7.5.8",
     "cheerio": "^1.2.0",
@@ -36,16 +36,16 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@iconify-json/devicon": "^1.2.95",
+    "@iconify-json/devicon": "^1.2.96",
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-prettier": "^5.5.7",
-    "globals": "^17.6.0",
+    "globals": "^17.15.1",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
-    "tsx": "^4.23.16",
+    "tsx": "^4.23.18",
     "typescript-eslint": "^8.79.0"
   },
   "packageManager": "pnpm@10.28.0",

@@ -16,15 +16,13 @@ const { name, ref, description, tags, imageSrc, ...rest } = Astro.props
   </div>
   <div class="description">
     <p>{tags.map(tag => `#${tag}`).join(' ')}</p>
-    {
-      ref ? (
-        <a href={ref}>
-          <h4>{name}</h4>
-        </a>
-      ) : (
+    {ref ? (
+      <a href={ref}>
         <h4>{name}</h4>
-      )
-    }
+      </a>
+    ) : (
+      <h4>{name}</h4>
+    )}
     <p>{description}</p>
   </div>
 </div>

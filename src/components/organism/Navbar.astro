@@ -13,11 +13,9 @@ const { location, items } = Astro.props
 ---
 
 <ul>
-  {
-    items.map(({ name, href }) => (
-      <NavbarItem name={name} link={href} underline={location == href} />
-    ))
-  }
+  {items.map(({ name, href }) => (
+    <NavbarItem name={name} link={href} underline={location == href} />
+  ))}
 </ul>
 
 <style>

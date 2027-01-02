@@ -13,7 +13,9 @@ const { blogList } = Astro.props
 ---
 
 <div class="container">
-  {blogList.map(item => <BlogItem blog={item} />)}
+  {blogList.map(item => (
+    <BlogItem blog={item} />
+  ))}
 </div>
 
 <style>

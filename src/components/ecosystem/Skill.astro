@@ -12,22 +12,16 @@ const skill = entry.data
 
 <div class="container">
   <Subtitle title="Skill" />
-  <TextBox maxWidth="100%">
-    {skill.description}
-  </TextBox>
+  <TextBox maxWidth="100%">{skill.description}</TextBox>
   <Grid minWidth="250px" maxWidth="350px">
-    {
-      skill.list
-        .slice(0, 12)
-        .map(skill => (
-          <SkillCard
-            name={skill.name}
-            icon={skill.icon}
-            type={skill.type}
-            level={skill.level}
-          />
-        ))
-    }
+    {skill.list.slice(0, 12).map(skill => (
+      <SkillCard
+        name={skill.name}
+        icon={skill.icon}
+        type={skill.type}
+        level={skill.level}
+      />
+    ))}
   </Grid>
 </div>
 

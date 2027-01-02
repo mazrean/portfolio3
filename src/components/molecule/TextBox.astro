@@ -6,7 +6,9 @@ interface Props {
 const { maxWidth } = Astro.props
 ---
 
-<p><slot /></p>
+<p>
+  <slot />
+</p>
 
 <style define:vars={{ maxWidth }}>
   p {

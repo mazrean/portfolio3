@@ -25,7 +25,9 @@ const date = `${year}/${month}/${day}`
   <div class="info">
     <p>{date}</p>
     <div class="batch">
-      {blog.tags.map(tag => <Badge text={tag} />)}
+      {blog.tags.map(tag => (
+        <Badge text={tag} />
+      ))}
     </div>
   </div>
 </div>

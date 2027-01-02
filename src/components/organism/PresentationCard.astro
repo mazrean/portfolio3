@@ -12,18 +12,16 @@ const { presentation, ...rest } = Astro.props
 
 <div class="card" {...rest}>
   <div class="image">
-    {
-      presentation.embed ? (
-        <Fragment set:html={presentation.embed} />
-      ) : (
-        <img
-          src={`/presentation/${presentation.image}.webp`}
-          alt={`${presentation.title} image`}
-          loading="lazy"
-          decoding="async"
-        />
-      )
-    }
+    {presentation.embed ? (
+      <Fragment set:html={presentation.embed} />
+    ) : (
+      <img
+        src={`/presentation/${presentation.image}.webp`}
+        alt={`${presentation.title} image`}
+        loading="lazy"
+        decoding="async"
+      />
+    )}
   </div>
   <div class="description">
     <p>{presentation.tags.map(tag => `#${tag}`).join(' ')}</p>
