@@ -12,7 +12,9 @@ const arr = new Array(max)
 ---
 
 <div class="container">
-  {arr.map(classValue => <div class={classValue} />)}
+  {arr.map(classValue => (
+    <div class={classValue} />
+  ))}
 </div>
 
 <style>

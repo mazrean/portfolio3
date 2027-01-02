@@ -32,7 +32,9 @@ const { Content } = await render(blog)
       <div class="info">
         <p>{date}</p>
         <div class="batch">
-          {blog.data.tags.map(tag => <Badge text={tag} />)}
+          {blog.data.tags.map(tag => (
+            <Badge text={tag} />
+          ))}
         </div>
       </div>
     </div>

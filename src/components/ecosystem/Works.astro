@@ -20,20 +20,20 @@ const { worksList } = Astro.props
   x-data={`{ total: ${worksList.length}, count: ${count} }`}>
   <Subtitle title="Works" />
   <Grid minWidth="250px" maxWidth="300px">
-    {
-      worksList.map((works, index) => (
-        <WorksCard
-          name={works.name}
-          ref={works.ref}
-          description={works.description}
-          tags={works.tags}
-          imageSrc={`/works/${works.image}.webp`}
-          x-show={`${index} < count`}
-        />
-      ))
-    }
+    {worksList.map((works, index) => (
+      <WorksCard
+        name={works.name}
+        ref={works.ref}
+        description={works.description}
+        tags={works.tags}
+        imageSrc={`/works/${works.image}.webp`}
+        x-show={`${index} < count`}
+      />
+    ))}
   </Grid>
-  <Button @click={`count+=${count}`} x-show="count < total">more</Button>
+  <Button @click={`count+=${count}`} x-show="count < total">
+    more
+  </Button>
 </div>
 
 <style>

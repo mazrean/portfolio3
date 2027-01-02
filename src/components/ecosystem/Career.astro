@@ -10,22 +10,20 @@ const career = (await getCollection('career'))
 <div class="container">
   <Subtitle title="Career" />
   <div class="table">
-    {
-      career.map((item, index) => (
-        <div class={(index == 0 ? 'first ' : '') + 'row'}>
-          <div class="cell">
-            <p class="info">
-              {item.period.month
-                ? item.period.month
-                : `${item.period.start} ~ ${item.period.end ?? 'now'}`}
-            </p>
-            <p class="org">{item.org}</p>
-            {item.type ? <p class="info">{item.type}</p> : ''}
-          </div>
-          <div class="cell description">{item.description}</div>
+    {career.map((item, index) => (
+      <div class={(index == 0 ? 'first ' : '') + 'row'}>
+        <div class="cell">
+          <p class="info">
+            {item.period.month
+              ? item.period.month
+              : `${item.period.start} ~ ${item.period.end ?? 'now'}`}
+          </p>
+          <p class="org">{item.org}</p>
+          {item.type ? <p class="info">{item.type}</p> : ''}
         </div>
-      ))
-    }
+        <div class="cell description">{item.description}</div>
+      </div>
+    ))}
   </div>
 </div>
 
