@@ -10,6 +10,7 @@ export default defineConfig([
     '*.astro/*',
     'dist/**',
     '.astro/**',
+    '.cloudflare/**',
     'node_modules/**'
   ]),
   {
