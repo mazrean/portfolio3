@@ -12,6 +12,7 @@
     "gen:presentation": "tsx ./scripts/presentation-scraper.ts",
     "gen:article": "tsx ./scripts/article-scraper.ts",
     "preview": "astro preview",
+    "deploy": "pnpm run build && cf deploy ./dist",
     "astro": "astro",
     "add:work": "tsx ./scripts/add-work.ts"
   },
@@ -38,6 +39,7 @@
   "devDependencies": {
     "@iconify-json/devicon": "^1.2.96",
     "@types/node": "^26.6.12",
+    "cf": "1.4.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-astro": "^3.2.3",

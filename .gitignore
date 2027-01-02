@@ -4,6 +4,9 @@ dist/
 # generated types
 .astro/
 
+# cf CLI build output and local state
+.cloudflare/
+
 # dependencies
 node_modules/
 
